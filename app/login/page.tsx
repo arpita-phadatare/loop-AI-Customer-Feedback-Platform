@@ -19,7 +19,7 @@ export default function LoginPage() {
       redirect: false
     });
 
-    console.log(result);
+    console.log("LOGIN RESULT:", result);
 
     if (result?.error) {
       alert("Invalid email or password");

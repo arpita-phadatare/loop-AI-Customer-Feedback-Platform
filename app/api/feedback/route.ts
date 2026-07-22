@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/auth";
+import { analyzeFeedback } from "@/lib/ai/analyzeFeedback";
 
 
 // CREATE FEEDBACK
@@ -11,7 +12,6 @@ export async function POST(req: Request) {
     const session = await auth();
 
     console.log("SESSION FROM API:", session);
-
 
     if (!session?.user) {
 
@@ -25,7 +25,6 @@ export async function POST(req: Request) {
       );
 
     }
-
 
     const workspaceId = session.user.workspaceId;
 
@@ -41,8 +40,7 @@ export async function POST(req: Request) {
         }
       );
 
-    }
-
+    } 
 
     const body = await req.json();
 
@@ -67,26 +65,72 @@ export async function POST(req: Request) {
         }
       );
 
-    }
+    } 
 
+// AI ANALYSIS
+  
+    const aiResult = await analyzeFeedback(content);
 
+    console.log("AI RESULT:", aiResult);
 
     const feedback = await prisma.feedback.create({
 
-      data: {
+  data: {
 
-        content,
-        channel,
-        workspaceId,
-        customerLabel,
-        sourceRef,
-        sentimentScore: 0
+    content,
+    channel,
+    workspaceId,
+    customerLabel,
+    sourceRef,
 
+    sentiment: aiResult.sentiment,
+    sentimentScore: aiResult.score,
+    aiSummary: aiResult.summary
+
+  }
+
+});
+
+// SAVE AI THEMES
+
+if (aiResult.themes && aiResult.themes.length > 0) {
+
+  for (const item of aiResult.themes) {
+
+    const theme = await prisma.theme.upsert({
+
+      where: {
+        workspaceId_name: {
+          workspaceId,
+          name: item.name
+        }
+      },
+
+      update: {},
+
+      create: {
+        name: item.name,
+        workspaceId
       }
 
     });
 
 
+    await prisma.feedbackTheme.create({
+
+      data: {
+
+        feedbackId: feedback.id,
+        themeId: theme.id,
+        confidence: item.confidence
+
+      }
+
+    });
+
+  }
+
+}
 
     return NextResponse.json(
 
