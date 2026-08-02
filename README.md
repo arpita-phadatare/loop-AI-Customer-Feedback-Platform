@@ -1,6 +1,10 @@
 # LOOP – AI Customer Feedback Intelligence Platform
 
-AI-powered customer feedback analysis platform built with Next.js, Prisma, PostgreSQL, NextAuth, and Google Gemini AI.
+## Overview
+
+LOOP is an AI-powered customer feedback intelligence platform designed to help businesses analyze customer opinions, identify recurring issues, and gain actionable insights.
+
+The platform uses Google Gemini AI to perform sentiment analysis, extract feedback themes, and generate meaningful insights through analytics dashboards.
 
 ## Tech Stack
 
@@ -9,7 +13,38 @@ AI-powered customer feedback analysis platform built with Next.js, Prisma, Postg
 - Prisma ORM
 - PostgreSQL (Neon)
 - NextAuth
+- JWT Authentication
+- REST API Design
 - Google Gemini AI
+
+## Features
+
+- Secure authentication using NextAuth and JWT
+- Create and manage customer feedback
+- AI-powered sentiment classification
+- Automatic theme extraction from feedback
+- Feedback analytics dashboard
+- Sentiment trend visualization
+- RESTful API architecture
+- PostgreSQL database with Prisma ORM
+
+## Architecture
+
+Frontend
+|
+Next.js Application
+
+Backend
+|
+Next.js API Routes
+
+Database
+|
+Prisma ORM + PostgreSQL
+
+AI Layer
+|
+Google Gemini API
 
 ## Installation
 
@@ -59,29 +94,85 @@ The application will start at:
 ```
 http://localhost:3000
 ```
+## API Endpoints
 
-## Features
+### Authentication
 
-- User Authentication (NextAuth)
-- Customer Feedback Management
-- AI Sentiment Analysis
-- Theme Detection
-- Dashboard Analytics
-- REST APIs
-- Prisma + PostgreSQL Integration
+POST `/api/register`
+- Create new user account
+
+POST `/api/auth/signin`
+- User login authentication
+
+### Feedback
+
+GET `/api/feedback`
+- Fetch feedback records
+
+
+POST `/api/feedback`
+- Create new feedback
+
+
+GET `/api/feedback/[id]`
+- Get feedback details
+
+### Dashboard Analytics
+
+GET `/api/dashboard/overview`
+- Feedback summary statistics
+
+
+GET `/api/dashboard/themes`
+- Popular feedback themes
+
+
+GET `/api/dashboard/trends`
+- Sentiment trend data
 
 ## Project Structure
 
-```
 app/
+├── api/
+│ ├── auth/
+│ ├── feedback/
+│ ├── dashboard/
+│ └── register/
+│ └── ai-test/
+
+├── dashboard/
+├── login/
+└── register/
+
 components/
+
 lib/
+├── prisma.ts
+└── ai/
+└── analyzeFeedback.ts
+
 prisma/
+├── schema.prisma
+└── migrations/
+
 public/
+
 types/
-```
+
+## Future Improvements
+
+- Voice feedback analysis
+- Advanced AI generated reports
+- Role based access control
+- Production deployment
+- Real-time analytics
 
 ## Notes
 
 - Do not commit the `.env` file.
 - Share environment variables securely.
+- `/api/ai-test` is a development endpoint used for testing AI integration.
+
+## Screenshots
+
+(Add dashboard screenshots here)
