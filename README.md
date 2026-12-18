@@ -1,4 +1,4 @@
-
+﻿
 # LOOP - AI Customer Feedback Intelligence Platform
 
 ## Overview
@@ -148,46 +148,46 @@ http://localhost:3000
 
 ```text
 loop/
-├── app/
-│   ├── api/
-│   │   ├── auth/
-│   │   ├── feedback/
-│   │   │   ├── [id]/
-│   │   │   ├── csv/
-│   │   │   └── simulate/
-│   │   ├── dashboard/
-│   │   │   ├── overview/
-│   │   │   ├── themes/
-│   │   │   ├── trends/
-│   │   │   ├── ai-insights/
-│   │   │   └── theme-trends/
-│   │   ├── ask/
-│   │   ├── insights/
-│   │   └── notifications/
-│   ├── dashboard/
-│   │   ├── analytics/
-│   │   ├── ai-insights/
-│   │   ├── feedback/
-│   │   ├── inbox/
-│   │   ├── reports/
-│   │   ├── settings/
-│   │   └── trends/
-│   ├── signup/
-│   ├── login/
-│   └── ask/
-├── components/
-│   ├── dashboard/
-│   └── feedback/
-├── lib/
-│   └── ai/
-│       ├── analyzeFeedback.ts
-│       └── embeddings.ts
-├── prisma/
-│   ├── schema.prisma
-│   └── seed.js
-├── scripts/
-├── types/
-└── public/
+Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ app/
+Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ api/
+Ã¢â€â€š   Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ auth/
+Ã¢â€â€š   Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ feedback/
+Ã¢â€â€š   Ã¢â€â€š   Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ [id]/
+Ã¢â€â€š   Ã¢â€â€š   Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ csv/
+Ã¢â€â€š   Ã¢â€â€š   Ã¢â€â€š   Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ simulate/
+Ã¢â€â€š   Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ dashboard/
+Ã¢â€â€š   Ã¢â€â€š   Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ overview/
+Ã¢â€â€š   Ã¢â€â€š   Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ themes/
+Ã¢â€â€š   Ã¢â€â€š   Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ trends/
+Ã¢â€â€š   Ã¢â€â€š   Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ ai-insights/
+Ã¢â€â€š   Ã¢â€â€š   Ã¢â€â€š   Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ theme-trends/
+Ã¢â€â€š   Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ ask/
+Ã¢â€â€š   Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ insights/
+Ã¢â€â€š   Ã¢â€â€š   Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ notifications/
+Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ dashboard/
+Ã¢â€â€š   Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ analytics/
+Ã¢â€â€š   Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ ai-insights/
+Ã¢â€â€š   Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ feedback/
+Ã¢â€â€š   Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ inbox/
+Ã¢â€â€š   Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ reports/
+Ã¢â€â€š   Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ settings/
+Ã¢â€â€š   Ã¢â€â€š   Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ trends/
+Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ signup/
+Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ login/
+Ã¢â€â€š   Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ ask/
+Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ components/
+Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ dashboard/
+Ã¢â€â€š   Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ feedback/
+Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ lib/
+Ã¢â€â€š   Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ ai/
+Ã¢â€â€š       Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ analyzeFeedback.ts
+Ã¢â€â€š       Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ embeddings.ts
+Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ prisma/
+Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ schema.prisma
+Ã¢â€â€š   Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ seed.js
+Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ scripts/
+Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ types/
+Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ public/
 ```
 
 ## Security Notes
@@ -208,14 +208,23 @@ loop/
 
 ## Screenshots
 
-Screenshots of the following application modules can be added here:
+### Dashboard
+![Dashboard](public/screenshots/dashboard.png)
 
-- Dashboard
-- Feedback Inbox
-- AI Insights
-- Ask LOOP
-- Voice of Customer Report
+### Feedback Inbox
+![Feedback Inbox](public/screenshots/inbox.png)
 
+### AI Insights
+![AI Insights](public/screenshots/ai-insights.png)
+
+### Analytics
+![Analytics](public/screenshots/analytics.png)
+
+### Ask LOOP
+![Ask LOOP](public/screenshots/ask-loop.png)
+
+### Voice of Customer Reports
+![Voice of Customer Reports](public/screenshots/reports.png)
 ## Author
 
 **Arpita Phadatare**
