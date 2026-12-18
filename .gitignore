@@ -41,3 +41,55 @@ yarn-error.log*
 next-env.d.ts
 
 /app/generated/prisma
+
+# Next.js temporary backups
+.next-*
+.next-old/
+
+# local audit and test files
+*.tsbuildinfo
+
+# local project data and temporary files
+*.log
+feedback-duplicates-backup.json
+app-files.txt
+auth-check.txt
+auth-files.txt
+feedback-files.txt
+project-audit-files.txt
+/prisma/seed.js
+
+# Local-only test and audit scripts
+/add-test-feedback.cjs
+/ai-audit.cjs
+/check-csv-duplicates.cjs
+/check-duplicate-groups.cjs
+/check-feedback-counts.cjs
+/check-loop-feedback.cjs
+/check-undefined-names.cjs
+/check-users.cjs
+/count-workspace-feedback.cjs
+/create-analyst.cjs
+/fix-customer-names.cjs
+/import-realistic-feedback.cjs
+/ipv4-test.cjs
+/prepare-unique-feedback.cjs
+/prisma-test.cjs
+/remove-exact-duplicates.cjs
+/reset-demo-password.cjs
+/test-db-connection.cjs
+
+# Local test data
+/gemini-test.csv
+/test-feedback.csv
+/test-feedback-new.csv
+/test-feedback-final.csv
+/planned-realistic-feedback.json
+/planned-unique-feedback.json
+
+# Keep local, exclude from GitHub
+/app/api/ai-test/
+/components/dashboard/inbox/FeedbackTable.backup.tsx
+
+# Allow a sanitized environment template
+!.env.example

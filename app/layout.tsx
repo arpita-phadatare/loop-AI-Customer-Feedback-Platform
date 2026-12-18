@@ -1,49 +1,24 @@
+
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import Providers from "@/components/Providers";
-
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 
 export const metadata: Metadata = {
-  title: "Loop",
-  description: "AI Feedback Intelligence Platform",
+  title: {
+    default: "LOOP – AI Customer Feedback Intelligence",
+    template: "%s | LOOP",
+  },
+  description:
+    "Transform customer feedback into actionable intelligence with LOOP's AI-powered customer feedback platform.",
 };
-
 
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-
   return (
-
     <html lang="en">
-
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-
-        <Providers>
-          {children}
-        </Providers>
-
-      </body>
-
+      <body className="antialiased">{children}</body>
     </html>
-
   );
-
 }

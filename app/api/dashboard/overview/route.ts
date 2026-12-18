@@ -40,33 +40,26 @@ export async function GET() {
 
     }
 
-
     // Total Feedback
 
-    const totalFeedback = await prisma.feedback.count({
-      where:{
-        workspaceId
-      }
-    });
+    const [totalFeedback, sentimentData] = await Promise.all([
+  prisma.feedback.count({
+    where: {
+      workspaceId,
+    },
+  }),
 
+  prisma.feedback.groupBy({
+    by: ["sentiment"],
+    where: {
+      workspaceId,
+    },
+    _count: {
+      sentiment: true,
+    },
+  }),
+]);
 
-    // Sentiment Count
-
-    const sentimentData = await prisma.feedback.groupBy({
-
-      by:[
-        "sentiment"
-      ],
-
-      where:{
-        workspaceId
-      },
-
-      _count:{
-        sentiment:true
-      }
-
-    });
 
 
     let positive = 0;

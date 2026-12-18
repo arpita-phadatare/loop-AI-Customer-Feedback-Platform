@@ -2,111 +2,72 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/auth";
 
-
 export async function GET() {
-
   try {
-
     const session = await auth();
 
-
     if (!session?.user) {
-
       return NextResponse.json(
         {
-          message: "Unauthorized"
+          message: "Unauthorized",
         },
         {
-          status: 401
+          status: 401,
         }
       );
-
     }
-
 
     const workspaceId = session.user.workspaceId;
 
-
     if (!workspaceId) {
-
       return NextResponse.json(
         {
-          message: "Workspace not found"
+          message: "Workspace not found",
         },
         {
-          status: 400
+          status: 400,
         }
       );
-
     }
 
-
     const themes = await prisma.feedbackTheme.groupBy({
-
-      by: [
-        "themeId"
-      ],
-
+      by: ["themeId"],
       where: {
-
         feedback: {
-          workspaceId
-        }
-
+          workspaceId,
+        },
       },
-
       _count: {
-
-        themeId: true
-
-      }
-
+        themeId: true,
+      },
     });
 
-
     const themeData = await Promise.all(
-
       themes.map(async (item) => {
-
         const theme = await prisma.theme.findUnique({
-
           where: {
-            id: item.themeId
-          }
-
+            id: item.themeId,
+          },
         });
 
-
         return {
-
-          theme: theme?.name,
-
-          count: item._count.themeId
-
+          name: theme?.name ?? "Unknown",
+          count: item._count.themeId,
         };
-
       })
-
     );
 
-
     return NextResponse.json(themeData);
-
-
-  } catch(error) {
-
-    console.log(error);
-
+  } catch (error) {
+    console.error("THEMES API ERROR:", error);
 
     return NextResponse.json(
       {
-        message:"Failed to fetch themes"
+        message: "Failed to fetch themes",
       },
       {
-        status:500
+        status: 500,
       }
     );
-
   }
-
 }
